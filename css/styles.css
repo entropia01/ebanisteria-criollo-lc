@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Ebanistería Criollo & LC
    Hoja de estilos — enfoque mobile first
    ============================================================ */
@@ -1006,16 +1006,8 @@ body.menu-open .menu-toggle span:last-child {
   border: 1px solid rgba(31, 27, 23, 0.12);
 }
 
-.swatch--cedro {
-  background: linear-gradient(135deg, #c08a58, #8a5327);
-}
-
-.swatch--nogal {
-  background: linear-gradient(135deg, #7a5138, #3f2617);
-}
-
-.swatch--granadillo {
-  background: linear-gradient(135deg, #8a4530, #4c2118);
+.swatch--natural {
+  background: linear-gradient(135deg, #9b6844, #5e3f28);
 }
 
 .swatch--sintetico {

@@ -173,8 +173,9 @@ Para cambiar el contexto que se carga en el formulario, edita los atributos del 
 </a>
 ```
 
-No afirmes una especie de madera, una ubicación, una fecha ni una restauración si no está
-confirmada. Describe solo lo visible. No se muestran precios ni etiquetas como «más vendido».
+No afirmes una especie de madera, una ubicación, una fecha no confirmada ni una restauración
+si no está confirmada. Describe solo lo visible. No se muestran precios ni etiquetas como
+«más vendido». La trayectoria desde 1966 sí está confirmada por el negocio.
 
 ### Proceso
 Cuatro pasos: conversar, diseñar, fabricar e instalar. La cotización debe detallar el alcance,
@@ -187,8 +188,15 @@ y `Esc` cierra.
 
 ### Nosotros
 Incluye la presentación del taller, la imagen `foto-g` (cocina con isla), los materiales y una
-nota para escribir sobre restauración o mantenimiento. Los materiales se presentan como
-opciones que se definen con el cliente, no como el material confirmado de cada foto.
+nota para escribir sobre restauración o mantenimiento. El texto destaca la trayectoria desde
+1966 y la reputación por calidad, detalle y durabilidad (dato aportado por el negocio).
+
+Los materiales se agrupan en dos bloques:
+- **Maderas naturales**
+- **Materiales sintéticos**
+
+No se nombran especies concretas. Los materiales se presentan como opciones que se definen
+con el cliente, no como el material confirmado de cada foto.
 
 ### Testimonios (ocultos)
 La sección `#testimonios` tiene el atributo `hidden`. Los nombres `Carolina M.`,
