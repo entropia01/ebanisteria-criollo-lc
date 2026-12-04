@@ -653,7 +653,7 @@ body.menu-open .menu-toggle span:last-child {
 .category-card {
   position: relative;
   display: block;
-  height: clamp(330px, 88vw, 420px);
+  height: clamp(280px, 70vw, 380px);
   overflow: hidden;
   background: var(--paper-2);
   color: #ffffff;
@@ -1804,28 +1804,16 @@ body.lightbox-open {
 
   /* Categorías */
   .category-grid {
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
 
   .category-card {
-    height: clamp(420px, 42vw, 520px);
+    height: clamp(340px, 34vw, 430px);
   }
 
-  .category-card:nth-child(1) {
-    grid-column: span 5;
-  }
-
-  .category-card:nth-child(2) {
-    grid-column: span 7;
-  }
-
-  .category-card:nth-child(3) {
-    grid-column: span 7;
-  }
-
-  .category-card:nth-child(4) {
-    grid-column: span 5;
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .category-body {
@@ -1878,26 +1866,13 @@ body.lightbox-open {
 }
 
 @media (min-width: 1024px) {
-  .product-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 34px 20px;
-  }
-
   .steps {
     grid-template-columns: repeat(4, 1fr);
     column-gap: 40px;
   }
-
-  .category-card {
-    height: 500px;
-  }
 }
 
 @media (min-width: 1200px) {
-  .category-card {
-    height: 540px;
-  }
-
   .hero h1 {
     font-size: 6.4rem;
   }

@@ -149,15 +149,17 @@ Busca el texto que quieres cambiar y edítalo directamente.
 
 ### Hero
 - Título principal: `Muebles a la medida, hechos para quedarse.`
-- Imagen: `img/foto-a.jpg`, un aparador con talla y herrajes.
+- Imagen: `img/hero-sala.jpg`, una mesa de centro junto a sillas clásicas en tonos rosa y blanco.
 - Acciones: cotizar (lleva al formulario) y ver el portafolio.
 
 ### Categorías
-Cuatro tarjetas con foto (Cocinas, Vestidores, Alcobas, Salas y comedores) que llevan a
-proyectos concretos. No son filtros ni un catálogo de productos en inventario.
+Seis tarjetas con foto (Cocinas, Vestidores, Alcobas, Salas y comedores, Escaleras y
+Puertas y portones) que llevan a proyectos concretos. No son filtros ni un catálogo de
+productos en inventario.
 
 ### Proyectos destacados
-Son cuatro fichas con las fotos `foto-d`, `foto-f`, `foto-c` y `foto-b`. Cada una tiene:
+Son seis fichas con las fotos `proyecto-cocina-isla`, `proyecto-vestidor`, `proyecto-alcoba`,
+`proyecto-comedor`, `proyecto-escaleras` y `proyecto-porton`. Cada una tiene:
 
 - Una imagen que lleva al formulario con el tipo de proyecto precargado.
 - Un título y una descripción de lo que se ve.
@@ -182,9 +184,10 @@ Cuatro pasos: conversar, diseñar, fabricar e instalar. La cotización debe deta
 los materiales y las condiciones del trabajo.
 
 ### Portafolio
-Seis fotos ampliables (`foto-a` a `foto-f`). Cada botón abre la galería y usa
-`data-caption` para el texto de la foto ampliada. Las flechas del teclado cambian de imagen
-y `Esc` cierra.
+Ocho fotos ampliables: `foto-a`, `galeria-cocina`, `galeria-sala`, `galeria-mesita`,
+`galeria-comedor`, `galeria-escaleras`, `galeria-meson` y `galeria-estanteria`. Cada botón
+abre la galería y usa `data-caption` para el texto de la foto ampliada. Las flechas del
+teclado cambian de imagen y `Esc` cierra.
 
 ### Nosotros
 Incluye la presentación del taller, la imagen `foto-g` (cocina con isla), los materiales y una
@@ -240,20 +243,38 @@ Cambia la ruta en `index.html`. Ejemplo:
 
 | Archivo | Contenido visible | Uso en el sitio |
 |---|---|---|
-| `foto-a.jpg` | Aparador con talla, molduras y herrajes | Hero y galería |
-| `foto-b.jpg` | Aparador claro bajo tres espejos | Categoría de sala, ficha de proyecto y galería |
-| `foto-c.jpg` | Alcoba con cabecero y tocador iluminado | Categoría de alcoba, ficha de proyecto y galería |
-| `foto-d.jpg` | Cocina con gabinetes blancos | Categoría de cocina, ficha de proyecto y galería |
-| `foto-e.jpg` | Cocina con gabinetes oscuros | Galería |
-| `foto-f.jpg` | Vestidor abierto con cajones, tocador e iluminación | Categoría de vestidor, ficha de proyecto y galería |
+| `hero-sala.jpg` | Mesa de centro y sillas clásicas rosa y blanco | Hero |
+| `cat-cocinas.jpg` | Cocina a medida | Categoría Cocinas |
+| `cat-vestidores.jpg` | Vestidor integral | Categoría Vestidores |
+| `cat-alcobas.jpg` | Alcoba | Categoría Alcobas |
+| `cat-salas.jpg` | Sala con mueble de TV | Categoría Salas y comedores |
+| `cat-escaleras.jpg` | Escaleras en madera | Categoría Escaleras |
+| `cat-puertas.jpg` | Portón en madera | Categoría Puertas y portones |
+| `proyecto-cocina-isla.jpg` | Cocina con isla | Proyecto Cocina |
+| `proyecto-vestidor.jpg` | Vestidor integral | Proyecto Vestidor |
+| `proyecto-alcoba.jpg` | Alcoba a medida | Proyecto Alcoba |
+| `proyecto-comedor.jpg` | Comedor a medida | Proyecto Comedor |
+| `proyecto-escaleras.jpg` | Escaleras en madera | Proyecto Escaleras |
+| `proyecto-porton.jpg` | Portón en madera | Proyecto Puertas y portones |
+| `galeria-cocina.jpg` | Cocina a medida | Galería |
+| `galeria-sala.jpg` | Sala clásica con mesa y sillas | Galería |
+| `galeria-mesita.jpg` | Mesita de centro | Galería |
+| `galeria-comedor.jpg` | Comedor a medida | Galería |
+| `galeria-escaleras.jpg` | Escaleras en madera | Galería |
+| `galeria-meson.jpg` | Mesón a medida | Galería |
+| `galeria-estanteria.jpg` | Estantería licorera | Galería |
+| `foto-a.jpg` | Aparador con talla, molduras y herrajes | Galería |
 | `foto-g.jpg` | Cocina con isla central | Nosotros |
+
+Las fotos antiguas `foto-b` a `foto-f` siguen en `img/` como respaldo, pero ya no se usan
+en la página.
 
 No atribuyas una especie de madera a una foto si no está confirmada. Tampoco presentes dos
 imágenes como un antes y un después sin evidencia.
 
 ### Tamaños recomendados
-- **Hero:** 1600 × 1200 px o similar (horizontal).
-- **Categorías y proyectos:** 1200 px de ancho como mínimo (cuadrada o vertical).
+- **Hero:** 1920 × 1440 px o similar (horizontal).
+- **Categorías y proyectos:** 1200 px de ancho como mínimo (vertical cuando sea posible).
 - **Nosotros:** 1200 × 1600 px (vertical).
 - **Galería ampliada:** usa el mismo archivo o una versión de mayor resolución.
 

@@ -345,6 +345,13 @@
   }
 
   /* ---------- Contexto de cotización desde proyectos y servicios ---------- */
+  const messageField = $("#mensaje");
+  if (messageField) {
+    messageField.addEventListener("input", () => {
+      messageField.dataset.autofill = "false";
+    });
+  }
+
   $$("[data-quote]").forEach((link) => {
     link.addEventListener("click", () => {
       const tipo = link.dataset.quote || "";
@@ -359,8 +366,12 @@
       }
 
       const message = $("#mensaje");
-      if (message && note && !message.value.trim()) {
-        message.value = note;
+      if (message && note) {
+        const isAutofill = message.dataset.autofill === "true";
+        if (!message.value.trim() || isAutofill) {
+          message.value = note;
+          message.dataset.autofill = "true";
+        }
       }
 
       setError("tipo", "");
