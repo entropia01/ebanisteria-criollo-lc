@@ -129,14 +129,13 @@ Allí están `name`, `telephone`, `email`, `address`, `areaServed` y `sameAs`.
 
 ### Dominio y metadatos sociales
 
-Mientras no exista un dominio definitivo, `og:image` es una ruta relativa. Cuando confirmes
-la URL pública:
+El sitio ya está publicado en GitHub Pages: `https://entropia01.github.io/ebanisteria-criollo-lc/`.
+`canonical`, `og:url` y `og:image` apuntan a esa URL. Si compras un dominio propio:
 
-1. Añade una etiqueta `canonical` con la URL final.
-2. Añade `og:url` con la misma URL.
-3. Cambia `og:image` por una URL absoluta, por ejemplo:
-   `https://tudominio.com/img/foto-a.jpg`.
-4. Revisa que la imagen social tenga buen recorte y pese poco.
+1. Cambia `canonical` y `og:url` por la URL definitiva.
+2. Cambia `og:image` por una URL absoluta en el dominio definitivo.
+3. Revisa que la imagen social tenga buen recorte y pese poco.
+4. Actualiza cualquier enlace público que comparta la URL de GitHub Pages.
 
 No inventes una dirección para completar el marcado. Si el taller atiende por visita
 coordinada, indícalo con esas palabras y comparte la ubicación por WhatsApp.
@@ -287,22 +286,26 @@ enlace de Google Fonts y las variables `--font-display` y `--font-body` en el CS
 
 ## 9. Publicar el sitio
 
-### Netlify Drop
-1. Entra a <https://app.netlify.com/drop>.
-2. Arrastra **la carpeta completa** `Ebanisteria-Criollo-LC-sitio`.
-3. Netlify te dará un enlace público (puedes cambiar el nombre en *Site settings*).
+### GitHub Pages (publicación actual)
+El sitio se publica desde el repositorio `entropia01/ebanisteria-criollo-lc`:
 
-### Actualizar un sitio ya publicado
-Si el sitio ya está en Netlify:
+- **URL en vivo:** <https://entropia01.github.io/ebanisteria-criollo-lc/>
+- **Repositorio:** <https://github.com/entropia01/ebanisteria-criollo-lc>
+- **Fuente:** rama `main`, carpeta raíz (`/`).
 
-1. Abre el proyecto del sitio.
-2. Entra a la vista general (*Overview*).
-3. Usa **Drop new files** / **Deploy manually**.
-4. Arrastra la carpeta actualizada o el ZIP.
-5. Publica la nueva versión y comprueba el enlace en una ventana privada.
+Para publicar cambios:
+
+```powershell
+cd "C:\Users\fambe\Desktop\Ebanisteria-Criollo-LC-sitio"
+git add .
+git commit -m "Describe el cambio"
+git push
+```
+
+GitHub Pages vuelve a compilar y publicar automáticamente.
 
 ### Otras opciones
-- **GitHub Pages:** sube la carpeta a un repositorio y activa Pages.
+- **Netlify Drop:** arrastra la carpeta o el ZIP en <https://app.netlify.com/drop>.
 - **Vercel:** importa la carpeta del proyecto.
 - **Hosting tradicional:** sube `index.html`, `css/`, `js/`, `img/` y `favicon.svg` a la
   carpeta pública (`public_html` o `www`).
