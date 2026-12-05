@@ -873,7 +873,7 @@ body.menu-open .menu-toggle span:last-child {
 
 .about-media img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 

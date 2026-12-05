@@ -276,7 +276,7 @@ imágenes como un antes y un después sin evidencia.
 ### Tamaños recomendados
 - **Hero:** 1920 × 1440 px o similar (horizontal).
 - **Colecciones:** 1400 px de ancho máximo; vertical u horizontal.
-- **Nosotros:** 900 × 1600 px (vertical; en pantalla se recorta a 4:5).
+- **Nosotros:** 1400 × 1050 px (horizontal 4:3; se muestra completa).
 - **Ampliación:** se usa el mismo archivo, así que conviene que no baje de 900 px de ancho.
 
 Consejos:
