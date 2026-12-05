@@ -279,9 +279,21 @@ h2 em {
   z-index: 50;
   min-height: var(--header-h);
   border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+/* El desenfoque va en un pseudo-elemento: si se aplica al header, el
+   backdrop-filter lo convierte en bloque contenedor del menú fixed y lo
+   recorta dentro de la barra. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(18, 16, 14, 0.82);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
+  pointer-events: none;
 }
 
 .header-inner {
@@ -293,6 +305,8 @@ h2 em {
 }
 
 .brand {
+  position: relative;
+  z-index: 60;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -369,6 +383,8 @@ h2 em {
 }
 
 .menu-toggle {
+  position: relative;
+  z-index: 60;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -425,6 +441,8 @@ h2 em {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
       visibility 0.3s;
   }
@@ -452,6 +470,7 @@ h2 em {
     font-family: var(--font-display);
     font-size: 1.6rem;
     font-weight: 300;
+    line-height: 1.2;
     letter-spacing: -0.01em;
     text-transform: none;
     color: var(--cream);
@@ -472,6 +491,24 @@ h2 em {
 
   .menu-open {
     overflow: hidden;
+  }
+}
+
+/* En pantallas muy bajas el menú centrado se corta: alinear arriba y
+   compactar para que todas las opciones sean alcanzables con scroll. */
+@media (max-width: 959px) and (max-height: 560px) {
+  #main-nav {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: 20px;
+  }
+
+  #main-nav a:not(.btn) {
+    padding: 14px 0;
+  }
+
+  .nav-cta {
+    margin-top: 20px;
   }
 }
 
