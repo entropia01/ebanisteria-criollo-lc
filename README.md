@@ -13,7 +13,7 @@ Hecho con HTML, CSS y JavaScript puro: no necesita instalación, compilación ni
 
 | Archivo | Contenido |
 | --- | --- |
-| `index.html` | Inicio: hero, marquesina, 3 proyectos destacados, 6 servicios, nosotros, 4 preguntas frecuentes y CTA. |
+| `index.html` | Inicio: hero, marquesina, 4 preguntas frecuentes y CTA. Proyectos, servicios y nosotros viven solo en sus propias páginas. |
 | `proyectos.html` | Galería de **26 fotos** con filtros por categoría y lightbox. |
 | `servicios.html` | Detalle de las 6 líneas de trabajo, proceso y CTA. |
 | `nosotros.html` | Historia desde 1966, valores y materiales. |
@@ -98,8 +98,7 @@ Al agregar o quitar fotos, actualiza:
 
 1. Los contadores de los botones de filtro (`<span class="filter-count">`).
 2. El texto «26 proyectos» del encabezado de `proyectos.html`.
-3. El enlace «Ver los 26 proyectos» de `index.html`.
-4. Declara siempre `width` y `height` reales de la imagen para evitar saltos de layout.
+3. Declara siempre `width` y `height` reales de la imagen para evitar saltos de layout.
 
 Los enlaces `proyectos.html#cocinas`, `#salas`, `#alcobas`, `#vestidores` y `#escaleras`
 no apuntan a un `id` real: `js/main.js` lee el hash, activa el filtro y baja hasta la galería.
@@ -136,7 +135,7 @@ autorizadas, se pueden añadir como una sección nueva.
 | Escaleras y puertas | 4 | `escaleras-1`, `escaleras-2`, `escaleras-3`, `porton` |
 | **Total** | **26** | |
 
-Además: `hero-sala.jpg` (hero de inicio), `taller.jpg` (bloque «Nosotros» de inicio y página nosotros) y
+Además: `hero-sala.jpg` (hero de inicio), `taller.jpg` (página nosotros) y
 `logo-mark.png` (símbolo del encabezado y el pie), `favicon.png` y `apple-touch-icon.png` (iconos del sitio).
 
 Todas las imágenes están optimizadas para web. Las fotos originales en alta resolución se
