@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ebanistería Criollo &amp; LC">
-  <rect width="64" height="64" rx="6" fill="#c97b4f"/>
-  <text x="32" y="41" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif"
-        font-size="30" font-style="italic" font-weight="500"
-        fill="#f7f4ef">LC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ebanistería Criollo y LC">
+  <rect width="64" height="64" rx="12" fill="#12100e"/>
+  <g transform="translate(8 8)">
+    <path d="M24 2.5 45.5 24 24 45.5 2.5 24 24 2.5Z" fill="none" stroke="#c97b4f" stroke-width="2"/>
+    <path d="M24 12 36 24 24 36 12 24 12 24Z" fill="none" stroke="#f5f0e8" stroke-width="1.6"/>
+    <path d="M24 12v24M12 24h24" stroke="#f5f0e8" stroke-width="1.2" opacity="0.75"/>
+  </g>
 </svg>

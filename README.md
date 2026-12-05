@@ -13,10 +13,10 @@ Hecho con HTML, CSS y JavaScript puro: no necesita instalación, compilación ni
 
 | Archivo | Contenido |
 | --- | --- |
-| `index.html` | Inicio: hero, marquesina, 3 proyectos destacados, 6 servicios, cifras, proceso, nosotros, preguntas frecuentes y CTA. |
+| `index.html` | Inicio: hero, marquesina, 3 proyectos destacados, 6 servicios, nosotros, 4 preguntas frecuentes y CTA. |
 | `proyectos.html` | Galería de **26 fotos** con filtros por categoría y lightbox. |
-| `servicios.html` | Detalle de las 6 líneas de trabajo, proceso, materiales y CTA. |
-| `nosotros.html` | Historia desde 1966, cifras, valores y materiales. |
+| `servicios.html` | Detalle de las 6 líneas de trabajo, proceso y CTA. |
+| `nosotros.html` | Historia desde 1966, valores y materiales. |
 | `contacto.html` | Formulario que prepara el mensaje de WhatsApp, datos de contacto y preguntas frecuentes. |
 
 Cada página repite el encabezado, el pie y el botón flotante de WhatsApp. **No hay includes
@@ -38,7 +38,7 @@ Ebanisteria-Criollo-LC-sitio/
 │   └── styles.css        Sistema visual completo (tema oscuro, responsive)
 ├── js/
 │   └── main.js           Menú, filtros, lightbox, revelado y formulario
-├── img/                  28 imágenes (26 proyectos + hero + taller)
+├── img/                  28 imágenes (26 proyectos + hero + taller) + logo-mark.svg
 ├── favicon.svg
 ├── sitemap.xml
 ├── robots.txt
@@ -52,15 +52,17 @@ Ebanisteria-Criollo-LC-sitio/
 Se repiten en las cinco páginas y en el JSON-LD de `index.html`:
 
 - **WhatsApp oficial:** `573202924900` → <https://api.whatsapp.com/send?phone=573202924900>
-- **Teléfono visible:** +57 320 2924900
+- **Teléfono / llamadas:** +57 312 4337639
+- **Número visible de WhatsApp:** +57 320 2924900
 - **Correo:** ebanocriollo@hotmail.com
-- **Ubicación:** Florencia, Caquetá, Colombia
+- **Ubicación:** Km 2 vía Morelia, Florencia, Caquetá, Colombia
 - **Facebook:** <https://www.facebook.com/profile.php?id=100089562463553>
 - **Trayectoria:** desde 1966, más de 60 años.
 - **Materiales:** maderas naturales y materiales sintéticos (sin especies ni marcas).
 
 Para cambiar el número de WhatsApp, busca `573202924900` en los cinco HTML y en `js/main.js`
-(constante `WA_NUMBER`). Revisa también `tel:+573202924900` y el número visible.
+(constante `WA_NUMBER`). El teléfono de llamadas usa `tel:+573124337639` y el número visible
++57 312 4337639.
 
 ---
 
@@ -118,8 +120,8 @@ WhatsApp con el texto listo. También ofrece «Copiar mensaje» como alternativa
 datos en el sitio ni se usan cookies de analítica.
 
 ### Testimonios
-La sección de testimonios de `index.html` sigue oculta con `hidden`. No la publiques con los
-nombres de ejemplo: solo con reseñas reales y autorizadas.
+El sitio no incluye reseñas ni testimonios inventados. Si el negocio reúne reseñas reales y
+autorizadas, se pueden añadir como una sección nueva.
 
 ---
 
@@ -134,7 +136,8 @@ nombres de ejemplo: solo con reseñas reales y autorizadas.
 | Escaleras y puertas | 4 | `escaleras-1`, `escaleras-2`, `escaleras-3`, `porton` |
 | **Total** | **26** | |
 
-Además: `hero-sala.jpg` (hero de inicio) y `taller.jpg` (nosotros y restauración).
+Además: `hero-sala.jpg` (hero de inicio), `taller.jpg` (nosotros y restauración) y
+`logo-mark.svg` (símbolo del encabezado, el pie y el favicon).
 
 Todas las imágenes están optimizadas para web. Las fotos originales en alta resolución se
 conservan fuera del repositorio.
@@ -196,11 +199,10 @@ Para no publicar información inventada, el sitio **no incluye**:
 - Condiciones de garantía.
 - Reseñas o testimonios inventados.
 - Especies de madera específicas por proyecto.
-- Dirección exacta del taller (se confirma por WhatsApp).
 
-Las cifras publicadas son solo las confirmadas: **1966**, **+60 años**, **6 líneas de trabajo**
-y **100 % a medida**. Si el negocio confirma nuevos datos, se pueden añadir actualizando el
-HTML y el JSON-LD de `index.html`.
+Las cifras publicadas se limitan a las confirmadas: **1966**, **+60 años** y **6 líneas de
+trabajo**. Si el negocio confirma nuevos datos, se pueden añadir actualizando el HTML y el
+JSON-LD de `index.html`.
 
 ---
 

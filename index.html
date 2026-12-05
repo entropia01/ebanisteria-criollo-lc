@@ -29,10 +29,17 @@
     "description": "Ebanistería y fabricación de muebles a medida en Florencia, Caquetá. Cocinas, vestidores, alcobas, salas, comedores, escaleras y puertas. Diseño, fabricación, instalación, mantenimiento y restauración.",
     "url": "https://entropia01.github.io/ebanisteria-criollo-lc/",
     "email": "ebanocriollo@hotmail.com",
-    "telephone": "+57 320 2924900",
+    "telephone": "+57 312 4337639",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+57 320 2924900",
+      "url": "https://api.whatsapp.com/send?phone=573202924900"
+    },
     "foundingDate": "1966",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Km 2 vía Morelia",
       "addressLocality": "Florencia",
       "addressRegion": "Caquetá",
       "addressCountry": "CO"
@@ -46,17 +53,10 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <div class="topbar">
-    <div class="container">
-      <p class="topbar-item--place">Desde 1966 · Florencia, Caquetá</p>
-      <a href="https://api.whatsapp.com/send?phone=573202924900&amp;text=Hola%2C%20quiero%20cotizar%20un%20mueble." target="_blank" rel="noopener">WhatsApp · +57 320 2924900</a>
-    </div>
-  </div>
-
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Ebanistería Criollo &amp; LC, inicio">
-        <span class="brand-mark" aria-hidden="true">C<em>&amp;</em>LC</span>
+        <img class="brand-mark" src="img/logo-mark.svg" alt="" width="40" height="40" decoding="async">
         <span>
           <span class="brand-name">Criollo &amp; LC</span>
           <span class="brand-sub">Ebanistería · Florencia</span>
@@ -93,13 +93,7 @@
           <a class="btn btn--accent" href="proyectos.html">Ver proyectos</a>
           <a class="btn btn--ghost" href="https://api.whatsapp.com/send?phone=573202924900&amp;text=Hola%2C%20quiero%20cotizar%20un%20mueble." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
         </div>
-        <div class="hero-facts">
-          <div class="hero-fact"><strong>1966</strong><span>Desde</span></div>
-          <div class="hero-fact"><strong>+60</strong><span>Años de trayectoria</span></div>
-          <div class="hero-fact"><strong>100%</strong><span>Hecho a medida</span></div>
-        </div>
       </div>
-      <a class="scroll-cue" href="#proyectos" aria-label="Ver proyectos destacados"></a>
     </section>
 
     <!-- ===== Marquesina ===== -->
@@ -127,11 +121,11 @@
 
         <div class="cases-grid">
           <a class="case case--wide reveal" href="proyectos.html#cocinas">
-            <img src="img/cocina-isla-2.jpg" alt="Cocina con isla central y acabados en madera" width="1200" height="1600" loading="lazy" decoding="async">
+            <img src="img/cocina-2.jpg" alt="Cocina a medida con acabados en madera" width="1400" height="1050" loading="lazy" decoding="async">
             <span class="case-arrow" aria-hidden="true">↗</span>
             <span class="case-body">
               <span class="case-cat">Cocinas</span>
-              <span class="case-title" role="heading" aria-level="3">Cocina con isla central</span>
+              <span class="case-title" role="heading" aria-level="3">Cocina a medida</span>
             </span>
           </a>
 
@@ -145,11 +139,11 @@
           </a>
 
           <a class="case reveal" href="proyectos.html#escaleras">
-            <img src="img/porton.jpg" alt="Portón de madera a medida" width="1400" height="1050" loading="lazy" decoding="async">
+            <img src="img/escaleras-2.jpg" alt="Escaleras en madera a medida" width="1400" height="1867" loading="lazy" decoding="async">
             <span class="case-arrow" aria-hidden="true">↗</span>
             <span class="case-body">
               <span class="case-cat">Escaleras y puertas</span>
-              <span class="case-title" role="heading" aria-level="3">Portón en madera</span>
+              <span class="case-title" role="heading" aria-level="3">Escaleras en madera</span>
             </span>
           </a>
         </div>
@@ -216,65 +210,6 @@
       </div>
     </section>
 
-    <!-- ===== Cifras ===== -->
-    <section class="section section--tight">
-      <div class="container">
-        <h2 class="visually-hidden">Cifras del taller</h2>
-        <div class="stats reveal">
-          <div class="stat">
-            <strong>1966</strong>
-            <span>Año de fundación</span>
-          </div>
-          <div class="stat">
-            <strong>+60</strong>
-            <span>Años de trayectoria</span>
-          </div>
-          <div class="stat">
-            <strong>6</strong>
-            <span>Líneas de trabajo</span>
-          </div>
-          <div class="stat">
-            <strong>100<em>%</em></strong>
-            <span>Hecho a medida</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Proceso ===== -->
-    <section class="section" id="proceso">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Cómo trabajamos</p>
-          <h2>Un proceso <em>sin sorpresas</em></h2>
-          <p>Te acompañamos desde la primera idea hasta la instalación final, con una comunicación clara en cada etapa.</p>
-        </div>
-
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-index" aria-hidden="true">01</span>
-            <h3>Conversamos</h3>
-            <p>Escuchamos tu idea, revisamos el espacio y tomamos medidas.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-index" aria-hidden="true">02</span>
-            <h3>Diseñamos</h3>
-            <p>Definimos materiales, acabados y alcance, y preparamos la cotización.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-index" aria-hidden="true">03</span>
-            <h3>Fabricamos</h3>
-            <p>Construimos tu mueble en el taller, cuidando cada unión y detalle.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-index" aria-hidden="true">04</span>
-            <h3>Instalamos</h3>
-            <p>Entregamos, instalamos y revisamos contigo el resultado final.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- ===== Nosotros ===== -->
     <section class="section section--panel" id="nosotros">
       <div class="container split">
@@ -288,22 +223,6 @@
           <p>Llevamos más de 60 años fabricando muebles en Florencia, Caquetá. Nuestra reputación se construyó con calidad, cuidado del detalle y durabilidad.</p>
           <p>Diseñamos, fabricamos e instalamos muebles a la medida, piezas de catálogo y estructuras en madera. También ofrecemos mantenimiento y restauración.</p>
           <a class="btn btn--ghost" href="nosotros.html">Conoce el taller</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Testimonios (ocultos hasta tener reseñas reales y autorizadas) ===== -->
-    <section class="section testimonials-section" id="testimonios" hidden>
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Testimonios</p>
-          <h2>Clientes que <em>ya lo viven</em></h2>
-        </div>
-        <div class="testimonials">
-          <figure class="testimonial reveal">
-            <blockquote><p>Nos hicieron el closet exactamente como lo imaginamos. La madera y el acabado quedaron impecables.</p></blockquote>
-            <figcaption><strong>Carolina M.</strong><span>Florencia, Caquetá</span></figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -334,14 +253,6 @@
             <summary><span>¿Atienden fuera de Florencia?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="faq-answer"><p>Estamos en Florencia, Caquetá. Cuéntanos dónde está tu espacio y revisamos la viabilidad del traslado e instalación.</p></div>
           </details>
-          <details class="faq-item">
-            <summary><span>¿Cuánto tarda un proyecto?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Depende del alcance y de la disponibilidad de materiales. Al cotizar te damos un estimado claro antes de empezar.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span>¿Hacen restauración y mantenimiento?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Sí. Revisamos el estado de tu mueble y te proponemos el trabajo necesario para recuperar su acabado y funcionamiento.</p></div>
-          </details>
         </div>
       </div>
     </section>
@@ -355,7 +266,6 @@
         </div>
         <div class="cta-actions reveal">
           <a class="btn btn--accent" href="https://api.whatsapp.com/send?phone=573202924900&amp;text=Hola%2C%20quiero%20cotizar%20un%20mueble." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <a class="btn btn--ghost" href="contacto.html">Ir a contacto</a>
         </div>
       </div>
     </section>
@@ -368,7 +278,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html" aria-label="Ebanistería Criollo &amp; LC, inicio">
-            <span class="brand-mark" aria-hidden="true">C<em>&amp;</em>LC</span>
+            <img class="brand-mark" src="img/logo-mark.svg" alt="" width="40" height="40" decoding="async">
             <span>
               <span class="brand-name">Criollo &amp; LC</span>
               <span class="brand-sub">Ebanistería · Florencia</span>
@@ -389,23 +299,12 @@
         </div>
 
         <div class="footer-col">
-          <h3>Servicios</h3>
-          <ul>
-            <li><a href="servicios.html#cocinas">Cocinas</a></li>
-            <li><a href="servicios.html#vestidores">Vestidores</a></li>
-            <li><a href="servicios.html#alcobas">Alcobas</a></li>
-            <li><a href="servicios.html#salas">Salas y comedores</a></li>
-            <li><a href="servicios.html#escaleras">Escaleras y puertas</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
           <h3>Contacto</h3>
           <ul>
             <li><a href="https://api.whatsapp.com/send?phone=573202924900&amp;text=Hola%2C%20quiero%20cotizar%20un%20mueble." target="_blank" rel="noopener">WhatsApp +57 320 2924900</a></li>
-            <li><a href="tel:+573202924900">320 2924900</a></li>
+            <li><a href="tel:+573124337639">Teléfono +57 312 4337639</a></li>
             <li><a href="mailto:ebanocriollo@hotmail.com">ebanocriollo@hotmail.com</a></li>
-            <li>Florencia, Caquetá</li>
+            <li>Km 2 vía Morelia, Florencia, Caquetá</li>
             <li><a href="https://www.facebook.com/profile.php?id=100089562463553" target="_blank" rel="noopener">Facebook</a></li>
           </ul>
         </div>
