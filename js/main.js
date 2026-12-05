@@ -1,7 +1,7 @@
 /* ============================================================
    Ebanistería Criollo & LC — main.js
-   Menú móvil, scrollspy, revelado progresivo, lightbox del
-   portafolio y formulario de cotización por WhatsApp.
+   Menú móvil, revelado progresivo, filtros del portafolio,
+   lightbox y formulario de cotización por WhatsApp.
    ============================================================ */
 
 (() => {
@@ -10,463 +10,392 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  const nav = $("#main-nav");
-  const menuToggle = $(".menu-toggle");
-  const navLinks = $$("#main-nav a[href^='#']");
-  const sections = $$("main section[id]");
-  const revealItems = $$(".reveal");
-  const yearEl = $("#year");
-  const header = $("#site-header");
+  const WA_NUMBER = "573202924900";
+  const WA_BASE = `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=`;
 
   /* ---------- Año del footer ---------- */
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  /* ---------- Header transparente sobre el hero ---------- */
-  const updateHeader = () => {
-    if (!header) return;
-    header.classList.toggle("is-top", window.scrollY < 40);
-  };
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
+  $$("#year").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
 
   /* ---------- Menú móvil ---------- */
-  const closeMenu = () => {
-    if (!nav || !menuToggle) return;
-    nav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menú");
-    document.body.classList.remove("menu-open");
-  };
-
-  const openMenu = () => {
-    if (!nav || !menuToggle) return;
-    nav.classList.add("is-open");
-    menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Cerrar menú");
-    document.body.classList.add("menu-open");
-    const firstLink = $("a", nav);
-    if (firstLink) {
-      requestAnimationFrame(() => firstLink.focus());
-    }
-  };
+  const menuToggle = $(".menu-toggle");
+  const nav = $("#main-nav");
 
   if (menuToggle && nav) {
+    const setMenu = (open) => {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
+    };
+
+    const isOpen = () => menuToggle.getAttribute("aria-expanded") === "true";
+
     menuToggle.addEventListener("click", () => {
-      const isOpen = nav.classList.contains("is-open");
-      isOpen ? closeMenu() : openMenu();
+      setMenu(!isOpen());
     });
 
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => closeMenu());
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
-        closeMenu();
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        setMenu(false);
         menuToggle.focus();
       }
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth >= 900) closeMenu();
-    });
-
-    // Cierra al hacer clic fuera del menú
-    document.addEventListener("click", (e) => {
-      if (!nav.classList.contains("is-open")) return;
-      if (nav.contains(e.target) || menuToggle.contains(e.target)) return;
-      closeMenu();
+      if (window.innerWidth >= 960 && isOpen()) setMenu(false);
     });
   }
 
-  /* ---------- Scrollspy: enlace activo según sección visible ---------- */
-  if (sections.length && navLinks.length && "IntersectionObserver" in window) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          const hasLink = navLinks.some((link) => link.getAttribute("href") === `#${id}`);
-          if (!hasLink) return;
-          navLinks.forEach((link) => {
-            const active = link.getAttribute("href") === `#${id}`;
-            link.classList.toggle("is-active", active);
-          });
-        });
-      },
-      { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
-    );
-    sections.forEach((section) => spyObserver.observe(section));
-  }
+  /* ---------- Filtros del portafolio ---------- */
+  const grid = $("#collection-grid") || $("#galeria");
+  const filterBar = $("#filters");
+  const filterStatus = $("#filter-status");
+  const filterButtons = filterBar ? $$(".filter", filterBar) : [];
+  const galleryItems = grid ? $$(".gallery-item", grid) : [];
+  const FILTER_CATS = new Set(["cocinas", "salas", "alcobas", "vestidores", "escaleras"]);
 
-  /* ---------- Revelado progresivo ----------
-     La clase reveal-ready solo se añade si este script se ejecuta.
-     Si el JavaScript falla, el contenido permanece visible. */
-  if (revealItems.length) {
-    document.documentElement.classList.add("reveal-ready");
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const normalizeFilter = (value) => {
+    const clean = String(value || "").replace(/^#/, "").toLowerCase();
+    return FILTER_CATS.has(clean) ? clean : "all";
+  };
 
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      revealItems.forEach((el) => el.classList.add("is-visible"));
-    } else {
-      const revealObserver = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-      );
-      revealItems.forEach((el) => revealObserver.observe(el));
+  const setHash = (filter) => {
+    const target = filter === "all" ? location.pathname + location.search : `#${filter}`;
+    try {
+      history.replaceState(null, "", target);
+    } catch (error) {
+      /* file:// puede bloquear replaceState; el filtro sigue funcionando. */
     }
+  };
+
+  const applyFilter = (value, { scroll = false, updateHash = true } = {}) => {
+    if (!filterBar || !galleryItems.length) return;
+
+    const filter = normalizeFilter(value);
+    let visible = 0;
+
+    filterButtons.forEach((button) => {
+      const active = (button.dataset.filter || "all") === filter;
+      button.setAttribute("aria-pressed", String(active));
+      button.classList.toggle("is-active", active);
+    });
+
+    galleryItems.forEach((item) => {
+      const show = filter === "all" || item.dataset.cat === filter;
+      item.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (filterStatus) {
+      filterStatus.textContent = `Mostrando ${visible} ${visible === 1 ? "proyecto" : "proyectos"}.`;
+    }
+
+    if (updateHash) setHash(filter);
+
+    if (scroll && grid) {
+      requestAnimationFrame(() => {
+        grid.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    }
+  };
+
+  if (filterBar && galleryItems.length) {
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        applyFilter(button.dataset.filter || "all");
+      });
+    });
+
+    const initialHash = normalizeFilter(location.hash);
+    if (initialHash !== "all") {
+      applyFilter(initialHash, { scroll: true, updateHash: false });
+    }
+
+    window.addEventListener("hashchange", () => {
+      const target = normalizeFilter(location.hash);
+      applyFilter(target, { scroll: true, updateHash: false });
+    });
   }
 
-  /* ---------- Lightbox del portafolio ---------- */
+  /* ---------- Lightbox ---------- */
   const lightbox = $("#lightbox");
   const lightboxImg = $("#lightbox-img");
   const lightboxCaption = $("#lightbox-caption");
-  const closeBtn = $(".lightbox-close", lightbox || document);
-  const prevBtn = $(".lightbox-prev", lightbox || document);
-  const nextBtn = $(".lightbox-next", lightbox || document);
   const lightboxQuote = $("#lightbox-quote");
-  const galleryItems = $$("[data-lightbox]");
-  let currentIndex = 0;
-  let lastFocus = null;
+  const lightboxClose = lightbox ? $(".lightbox-close", lightbox) : null;
+  const lightboxPrev = lightbox ? $(".lightbox-prev", lightbox) : null;
+  const lightboxNext = lightbox ? $(".lightbox-next", lightbox) : null;
 
-  const showImage = (index) => {
-    if (!galleryItems.length) return;
-    currentIndex = (index + galleryItems.length) % galleryItems.length;
-    const item = galleryItems[currentIndex];
-    const img = $("img", item);
-    const caption = item.dataset.caption || img?.alt || "";
-    if (lightboxImg && img) {
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt || caption;
-    }
-    if (lightboxCaption) lightboxCaption.textContent = caption;
-    if (lightboxQuote) {
-      lightboxQuote.dataset.quote = item.dataset.quote || "";
-      lightboxQuote.dataset.quoteNote = item.dataset.quoteNote || "";
-    }
-  };
+  if (lightbox && lightboxImg && galleryItems.length) {
+    let current = 0;
+    let lastTrigger = null;
 
-  const step = (direction) => {
-    if (!galleryItems.length) return;
-    let next = currentIndex;
-    for (let i = 0; i < galleryItems.length; i += 1) {
-      next = (next + direction + galleryItems.length) % galleryItems.length;
-      if (!galleryItems[next].hidden) {
-        showImage(next);
-        return;
-      }
-    }
-  };
+    const visibleItems = () => galleryItems.filter((item) => !item.hidden);
 
-  const openLightbox = (index) => {
-    if (!lightbox || typeof lightbox.showModal !== "function") return;
-    lastFocus = document.activeElement;
-    showImage(index);
-    lightbox.showModal();
-    document.body.classList.add("lightbox-open");
-    closeBtn?.focus();
-  };
+    const renderSlide = (item) => {
+      const source = $("img", item);
+      if (!source) return;
 
-  const closeLightbox = () => {
-    if (!lightbox) return;
-    lightbox.close();
-    document.body.classList.remove("lightbox-open");
-    if (lastFocus && typeof lastFocus.focus === "function") {
-      lastFocus.focus({ preventScroll: true });
-    }
-  };
+      lightboxImg.src = source.currentSrc || source.src;
+      lightboxImg.alt = source.alt || "";
+      if (source.getAttribute("width")) lightboxImg.setAttribute("width", source.getAttribute("width"));
+      if (source.getAttribute("height")) lightboxImg.setAttribute("height", source.getAttribute("height"));
 
-  if (lightbox && galleryItems.length) {
-    galleryItems.forEach((item, index) => {
-      item.addEventListener("click", () => {
-        item.focus();
-        openLightbox(index);
-      });
-    });
+      if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || source.alt || "";
 
-    closeBtn?.addEventListener("click", closeLightbox);
-    prevBtn?.addEventListener("click", () => step(-1));
-    nextBtn?.addEventListener("click", () => step(1));
-
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    lightbox.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        step(-1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        step(1);
-      } else if (e.key === "Escape") {
-        document.body.classList.remove("lightbox-open");
-      }
-    });
-
-    lightbox.addEventListener("close", () => {
-      document.body.classList.remove("lightbox-open");
-      if (lastFocus && typeof lastFocus.focus === "function") {
-        lastFocus.focus({ preventScroll: true });
-      }
-    });
-  }
-
-  /* ---------- Colección: filtros por tipo de espacio ---------- */
-  const filtersEl = $("#filters");
-  const filterStatus = $("#filter-status");
-  const collectionItems = $$("[data-lightbox][data-cat]");
-
-  if (filtersEl && collectionItems.length) {
-    const filterButtons = $$(".filter", filtersEl);
-
-    const setFilter = (category, updateUrl = true) => {
-      const exists =
-        category === "all" ||
-        collectionItems.some((item) => item.dataset.cat === category);
-      const target = exists ? category : "all";
-      let visible = 0;
-
-      collectionItems.forEach((item) => {
-        const show = target === "all" || item.dataset.cat === target;
-        item.hidden = !show;
-        if (show) visible += 1;
-      });
-
-      filterButtons.forEach((button) => {
-        const active = button.dataset.filter === target;
-        button.classList.toggle("is-active", active);
-        button.setAttribute("aria-pressed", String(active));
-      });
-
-      if (filterStatus) {
-        filterStatus.textContent = `Mostrando ${visible} ${
-          visible === 1 ? "proyecto" : "proyectos"
-        }.`;
-      }
-
-      if (updateUrl) {
-        const hash = target === "all" ? "#colecciones" : `#colecciones/${target}`;
-        window.history.replaceState(null, "", hash);
+      if (lightboxQuote) {
+        const params = new URLSearchParams();
+        if (item.dataset.quote) params.set("tipo", item.dataset.quote);
+        if (item.dataset.quoteNote) params.set("nota", item.dataset.quoteNote);
+        const query = params.toString();
+        lightboxQuote.href = `contacto.html${query ? `?${query}` : ""}#formulario`;
       }
     };
 
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => setFilter(button.dataset.filter));
+    const openLightbox = (item) => {
+      const list = visibleItems();
+      current = Math.max(0, list.indexOf(item));
+      lastTrigger = item;
+      renderSlide(list[current]);
+
+      if (typeof lightbox.showModal === "function") {
+        if (!lightbox.open) lightbox.showModal();
+      } else {
+        lightbox.setAttribute("open", "");
+      }
+
+      document.body.classList.add("lightbox-open");
+      if (lightboxClose) lightboxClose.focus();
+    };
+
+    const closeLightbox = () => {
+      if (typeof lightbox.close === "function" && lightbox.open) {
+        lightbox.close();
+      } else {
+        lightbox.removeAttribute("open");
+      }
+      document.body.classList.remove("lightbox-open");
+      if (lastTrigger) lastTrigger.focus();
+    };
+
+    const move = (step) => {
+      const list = visibleItems();
+      if (list.length < 2) return;
+      current = (current + step + list.length) % list.length;
+      renderSlide(list[current]);
+    };
+
+    galleryItems.forEach((item) => {
+      item.addEventListener("click", () => openLightbox(item));
     });
 
-    const hashMatch = window.location.hash.match(/^#colecciones(?:\/([a-z-]+))?$/);
-    if (hashMatch) {
-      setFilter(hashMatch[1] || "all", false);
-      if (hashMatch[1]) {
-        window.requestAnimationFrame(() => {
-          $("#colecciones")?.scrollIntoView();
-        });
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightboxPrev) lightboxPrev.addEventListener("click", () => move(-1));
+    if (lightboxNext) lightboxNext.addEventListener("click", () => move(1));
+
+    lightbox.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeLightbox();
+    });
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!lightbox.open) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        move(-1);
       }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        move(1);
+      }
+    });
+
+    /* Cerrar el lightbox al navegar con el enlace de cotización. */
+    if (lightboxQuote) {
+      lightboxQuote.addEventListener("click", () => {
+        document.body.classList.remove("lightbox-open");
+      });
     }
   }
 
-  /* ---------- Formulario de cotización por WhatsApp ---------- */
+  /* ---------- Formulario de cotización ---------- */
   const form = $("#quote-form");
-  const statusEl = $("#form-status");
-  const WA_NUMBER = "573202924900";
-  const WA_BASE = `https://api.whatsapp.com/send?phone=${WA_NUMBER}`;
-
-  const setError = (fieldId, message) => {
-    const field = $(`#${fieldId}`);
-    const errorEl = $(`#error-${fieldId}`);
-    const wrap = field?.closest(".field");
-    if (errorEl) errorEl.textContent = message;
-    if (wrap) wrap.classList.toggle("field--error", Boolean(message));
-    if (field) {
-      if (message) field.setAttribute("aria-invalid", "true");
-      else field.removeAttribute("aria-invalid");
-    }
-  };
-
-  const clearErrors = () => {
-    ["nombre", "telefono", "tipo"].forEach((id) => setError(id, ""));
-    if (statusEl) statusEl.textContent = "";
-  };
-
-  const getValues = () => ({
-    nombre: $("#nombre")?.value.trim() || "",
-    telefono: $("#telefono")?.value.trim() || "",
-    tipo: $("#tipo")?.value || "",
-    mensaje: $("#mensaje")?.value.trim() || "",
-  });
-
-  const buildMessage = (values) => {
-    const lines = ["Hola, quiero cotizar un mueble."];
-    if (values.tipo) lines.push(`Tipo: ${values.tipo}`);
-    if (values.nombre) lines.push(`Nombre: ${values.nombre}`);
-    if (values.telefono) lines.push(`Teléfono: ${values.telefono}`);
-    if (values.mensaje) lines.push(`Mensaje: ${values.mensaje}`);
-    return lines.join("\n");
-  };
-
-  const buildUrl = (values) => `${WA_BASE}&text=${encodeURIComponent(buildMessage(values))}`;
-
-  const showFallbackLink = (url, message) => {
-    if (!statusEl) return;
-    statusEl.textContent = `${message} `;
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "Abrir WhatsApp";
-    statusEl.append(link);
-  };
 
   if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearErrors();
+    const nameInput = $("#nombre");
+    const phoneInput = $("#telefono");
+    const typeSelect = $("#tipo");
+    const noteInput = $("#mensaje");
+    const statusEl = $("#form-status");
+    const copyButton = $("#copy-message");
 
-      const values = getValues();
-      let valid = true;
+    const fields = [
+      { input: nameInput, error: $("#error-nombre") },
+      { input: phoneInput, error: $("#error-telefono") },
+      { input: typeSelect, error: $("#error-tipo") },
+    ];
 
-      if (values.nombre.length < 2) {
-        setError("nombre", "Por favor escribe tu nombre.");
-        valid = false;
-      }
-
-      if (values.telefono) {
-        const phoneDigits = values.telefono.replace(/\D/g, "");
-        if (phoneDigits.length < 7) {
-          setError("telefono", "Ingresa un número válido o deja el campo vacío.");
-          valid = false;
-        }
-      }
-
-      if (!values.tipo) {
-        setError("tipo", "Selecciona el tipo de proyecto.");
-        valid = false;
-      }
-
-      if (!valid) {
-        if (statusEl) statusEl.textContent = "Revisa los campos marcados para continuar.";
-        const firstError = $(".field--error input, .field--error select, .field--error textarea", form);
-        firstError?.focus();
-        return;
-      }
-
-      const url = buildUrl(values);
-      if (statusEl) statusEl.textContent = "Abriendo WhatsApp con tu mensaje...";
-
-      const opened = window.open(url, "_blank");
-      if (opened) {
-        try {
-          opened.opener = null;
-        } catch (error) {
-          // Algunos navegadores no permiten modificar opener; el enlace sigue siendo externo.
-        }
-        if (statusEl) {
-          statusEl.textContent = "Abrimos WhatsApp en otra pestaña. Revisa y envía el mensaje allí. Tus datos siguen en el formulario.";
-        }
-      } else {
-        showFallbackLink(url, "No pudimos abrir WhatsApp automáticamente.");
-      }
-    });
-
-    const legacyCopy = (text) => {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      temp.setAttribute("readonly", "");
-      temp.style.position = "fixed";
-      temp.style.top = "0";
-      temp.style.left = "0";
-      temp.style.width = "1px";
-      temp.style.height = "1px";
-      temp.style.opacity = "0";
-      document.body.appendChild(temp);
-      temp.focus();
-      temp.select();
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch (error) {
-        copied = false;
-      }
-      temp.remove();
-      return copied;
+    const setStatus = (message) => {
+      if (statusEl) statusEl.textContent = message;
     };
 
-    const copyBtn = $("#copy-message");
-    copyBtn?.addEventListener("click", async () => {
-      const text = buildMessage(getValues());
-      let copied = legacyCopy(text);
-      if (!copied && navigator.clipboard?.writeText) {
+    const setError = (input, errorEl, message) => {
+      if (errorEl) errorEl.textContent = message || "";
+      if (!input) return;
+      const field = input.closest(".field");
+      if (field) field.classList.toggle("field--error", Boolean(message));
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+    };
+
+    const clearErrors = () => {
+      fields.forEach(({ input, error }) => setError(input, error, ""));
+    };
+
+    fields.forEach(({ input, error }) => {
+      if (!input) return;
+      const reset = () => setError(input, error, "");
+      input.addEventListener("input", reset);
+      input.addEventListener("change", reset);
+    });
+
+    const validate = () => {
+      clearErrors();
+      let firstInvalid = null;
+
+      if (!nameInput || !nameInput.value.trim()) {
+        setError(nameInput, $("#error-nombre"), "Escribe tu nombre.");
+        firstInvalid = firstInvalid || nameInput;
+      }
+
+      if (!typeSelect || !typeSelect.value) {
+        setError(typeSelect, $("#error-tipo"), "Selecciona el tipo de proyecto.");
+        firstInvalid = firstInvalid || typeSelect;
+      }
+
+      const phoneDigits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+      if (phoneDigits && phoneDigits.length < 7) {
+        setError(phoneInput, $("#error-telefono"), "Revisa el número de teléfono.");
+        firstInvalid = firstInvalid || phoneInput;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        setStatus("Revisa los campos marcados para continuar.");
+        return false;
+      }
+
+      return true;
+    };
+
+    const buildMessage = () => {
+      const name = nameInput ? nameInput.value.trim() : "";
+      const phone = phoneInput ? phoneInput.value.trim() : "";
+      const type = typeSelect ? typeSelect.value : "";
+      const note = noteInput ? noteInput.value.trim() : "";
+
+      const lines = [`Hola, soy ${name}.`, `Quiero cotizar: ${type}.`];
+      if (note) lines.push(note);
+      if (phone) lines.push(`Mi teléfono: ${phone}.`);
+
+      return lines.join("\n");
+    };
+
+    const openWhatsApp = (message) => {
+      const url = WA_BASE + encodeURIComponent(message);
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!validate()) return;
+
+      openWhatsApp(buildMessage());
+      setStatus("Abrimos WhatsApp en una pestaña nueva. Si no se abrió, revisa el bloqueo de ventanas emergentes.");
+    });
+
+    if (copyButton) {
+      copyButton.addEventListener("click", async () => {
+        if (!validate()) return;
+
+        const message = buildMessage();
+
         try {
-          await navigator.clipboard.writeText(text);
-          copied = true;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(message);
+          } else {
+            const helper = document.createElement("textarea");
+            helper.value = message;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand("copy");
+            helper.remove();
+          }
+          setStatus("Mensaje copiado. Puedes pegarlo en WhatsApp o en un correo.");
         } catch (error) {
-          copied = false;
+          setStatus("No pudimos copiar automáticamente. Selecciona el texto y cópialo manualmente.");
         }
-      }
-      copyBtn.focus();
-      if (statusEl) {
-        statusEl.textContent = copied
-          ? "Mensaje copiado. Pégalo en WhatsApp."
-          : "No pudimos copiar el mensaje. Selecciona el texto y cópialo manualmente.";
-      }
-    });
-  }
+      });
+    }
 
-  /* ---------- Contexto de cotización desde proyectos y servicios ---------- */
-  const messageField = $("#mensaje");
-  if (messageField) {
-    messageField.addEventListener("input", () => {
-      messageField.dataset.autofill = "false";
-    });
-  }
+    /* Precargar tipo y nota cuando se llega desde el lightbox. */
+    const params = new URLSearchParams(location.search);
+    const preType = params.get("tipo");
+    const preNote = params.get("nota");
 
-  const applyQuote = (tipo, note) => {
-    const select = $("#tipo");
-    if (select && tipo) {
-      const option = Array.from(select.options).find(
-        (item) => item.value === tipo || item.textContent.trim() === tipo
+    if (preType && typeSelect) {
+      const match = Array.from(typeSelect.options).find(
+        (option) => option.value.toLowerCase() === preType.toLowerCase()
       );
-      if (option) select.value = option.value;
-    }
-
-    const message = $("#mensaje");
-    if (message && note) {
-      const isAutofill = message.dataset.autofill === "true";
-      if (!message.value.trim() || isAutofill) {
-        message.value = note;
-        message.dataset.autofill = "true";
+      if (match) {
+        typeSelect.value = match.value;
+        setStatus("Tipo de proyecto precargado. Revisa los datos y prepara tu mensaje.");
       }
     }
 
-    setError("tipo", "");
-    if (statusEl) statusEl.textContent = "";
-  };
+    if (preNote && noteInput && !noteInput.value) {
+      noteInput.value = preNote;
+    }
+  }
 
-  $$("[data-quote]").forEach((link) => {
-    link.addEventListener("click", () => {
-      applyQuote(link.dataset.quote || "", link.dataset.quoteNote || "");
-    });
-  });
+  /* ---------- Revelado progresivo ---------- */
+  const revealItems = $$(".reveal");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Cotizar desde la foto ampliada ---------- */
-  const lightboxQuoteLink = $("#lightbox-quote");
-  lightboxQuoteLink?.addEventListener("click", (event) => {
-    event.preventDefault();
-    applyQuote(
-      lightboxQuoteLink.dataset.quote || "",
-      lightboxQuoteLink.dataset.quoteNote || ""
+  if (revealItems.length && "IntersectionObserver" in window && !reduceMotion) {
+    document.documentElement.classList.add("reveal-ready");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
-    closeLightbox();
-    window.setTimeout(() => {
-      $("#contacto")?.scrollIntoView();
-      $("#nombre")?.focus({ preventScroll: true });
-    }, 120);
-  });
+
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
 })();

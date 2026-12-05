@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://entropia01.github.io/ebanisteria-criollo-lc/sitemap.xml
