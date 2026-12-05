@@ -157,7 +157,7 @@ Busca el texto que quieres cambiar y edítalo directamente.
 ### Colecciones
 Una sola sección `#colecciones` reúne todas las fotos. Arriba están los filtros por tipo de
 espacio (Todas, Cocinas, Salas y comedores, Alcobas, Vestidores, Escaleras y puertas) y debajo
-una rejilla de 27 fotos ampliables.
+una rejilla de 26 fotos ampliables.
 
 Cada foto es un botón con estos atributos:
 
@@ -251,7 +251,6 @@ Cambia la ruta en `index.html`. Ejemplo:
 | `cocina-isla.jpg`, `cocina-isla-2.jpg` | Cocinas con isla | Cocinas |
 | `meson.jpg` | Mesón a medida | Cocinas |
 | `cocina-blanca.jpg` | Cocina de gabinetes blancos | Cocinas |
-| `cocina-oscura.jpg` | Cocina de gabinetes oscuros | Cocinas |
 | `sala-2.jpg` | Sala | Salas y comedores |
 | `sala-tv-1.jpg`, `sala-tv-2.jpg` | Salas con mueble de TV | Salas y comedores |
 | `mesa-de-centro.jpg` | Mesita de centro | Salas y comedores |
