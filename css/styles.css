@@ -1959,6 +1959,11 @@ body.lightbox-open {
   .service-detail--flip .service-media {
     order: 2;
   }
+
+  /* Servicio sin foto (Restauración): una sola columna. */
+  .service-detail--text {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Valores ---------- */
