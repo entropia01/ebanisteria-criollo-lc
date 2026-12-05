@@ -38,8 +38,8 @@ Ebanisteria-Criollo-LC-sitio/
 │   └── styles.css        Sistema visual completo (tema oscuro, responsive)
 ├── js/
 │   └── main.js           Menú, filtros, lightbox, revelado y formulario
-├── img/                  28 imágenes (26 proyectos + hero + taller) + logo-mark.svg
-├── favicon.svg
+├── img/                  28 imágenes (26 proyectos + hero + taller) + logo-mark.png y apple-touch-icon.png
+├── favicon.png
 ├── sitemap.xml
 ├── robots.txt
 └── README.md
@@ -137,7 +137,7 @@ autorizadas, se pueden añadir como una sección nueva.
 | **Total** | **26** | |
 
 Además: `hero-sala.jpg` (hero de inicio), `taller.jpg` (nosotros y restauración) y
-`logo-mark.svg` (símbolo del encabezado, el pie y el favicon).
+`logo-mark.png` (símbolo del encabezado y el pie), `favicon.png` y `apple-touch-icon.png` (iconos del sitio).
 
 Todas las imágenes están optimizadas para web. Las fotos originales en alta resolución se
 conservan fuera del repositorio.
