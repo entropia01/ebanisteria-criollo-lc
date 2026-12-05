@@ -30,7 +30,9 @@ Ebanisteria-Criollo-LC-sitio/
 ├── js/
 │   └── main.js         → menú, scrollspy, galería y formulario
 ├── img/
-│   ├── foto-a.jpg … foto-g.jpg  → fotografías del sitio
+│   ├── hero-sala.jpg            → foto del hero
+│   ├── cocina-*.jpg, sala-*.jpg, …  → fotos de las colecciones
+│   └── taller.jpg               → foto de Nosotros
 ├── favicon.svg         → icono de la pestaña
 └── README.md           → esta guía
 ```
@@ -144,36 +146,42 @@ coordinada, indícalo con esas palabras y comparte la ubicación por WhatsApp.
 
 ## 6. Editar el contenido
 
-Cada sección tiene comentarios como `<!-- ===== Proyectos destacados ===== -->`.
+Cada sección tiene comentarios como `<!-- ===== Colecciones ===== -->`.
 Busca el texto que quieres cambiar y edítalo directamente.
 
 ### Hero
 - Título principal: `Muebles a la medida, hechos para quedarse.`
 - Imagen: `img/hero-sala.jpg`, una mesa de centro junto a sillas clásicas en tonos rosa y blanco.
-- Acciones: cotizar (lleva al formulario) y ver el portafolio.
+- Acciones: cotizar (lleva al formulario) y ver las colecciones.
 
-### Categorías
-Seis tarjetas con foto (Cocinas, Vestidores, Alcobas, Salas y comedores, Escaleras y
-Puertas y portones) que llevan a proyectos concretos. No son filtros ni un catálogo de
-productos en inventario.
+### Colecciones
+Una sola sección `#colecciones` reúne todas las fotos. Arriba están los filtros por tipo de
+espacio (Todas, Cocinas, Salas y comedores, Alcobas, Vestidores, Escaleras y puertas) y debajo
+una rejilla de 27 fotos ampliables.
 
-### Proyectos destacados
-Son seis fichas con las fotos `proyecto-cocina-isla`, `proyecto-vestidor`, `proyecto-alcoba`,
-`proyecto-comedor`, `proyecto-escaleras` y `proyecto-porton`. Cada una tiene:
-
-- Una imagen que lleva al formulario con el tipo de proyecto precargado.
-- Un título y una descripción de lo que se ve.
-- Un enlace **Cotizar** con el mismo contexto.
-
-Para cambiar el contexto que se carga en el formulario, edita los atributos del enlace:
+Cada foto es un botón con estos atributos:
 
 ```html
-<a class="product-link" href="#contacto"
-   data-quote="Cocina"
-   data-quote-note="Me interesa cotizar una cocina similar a la de gabinetes blancos.">
-  Cotizar
-</a>
+<button class="gallery-item" type="button" data-lightbox
+        data-cat="cocinas"
+        data-quote="Cocina"
+        data-quote-note="Me interesa cotizar una cocina similar."
+        data-caption="Cocina a medida · Cocinas">
 ```
+
+- `data-cat` decide en qué filtro aparece. Valores posibles: `cocinas`, `salas`, `alcobas`,
+  `vestidores`, `escaleras`.
+- `data-caption` es el texto que se ve al ampliar la foto.
+- `data-quote` y `data-quote-note` precargan el formulario cuando alguien pulsa
+  **Cotizar algo similar** dentro de la foto ampliada.
+
+Los contadores de los filtros están escritos en el HTML. Si agregas o quitas fotos, actualiza
+el número visible y el total de «Todas».
+
+El filtro se refleja en la dirección (`#colecciones/cocinas`), así puedes compartir un enlace
+que abra directamente una colección.
+
+Las flechas del teclado cambian de foto dentro del filtro activo y `Esc` cierra la ampliación.
 
 No afirmes una especie de madera, una ubicación, una fecha no confirmada ni una restauración
 si no está confirmada. Describe solo lo visible. No se muestran precios ni etiquetas como
@@ -183,16 +191,11 @@ si no está confirmada. Describe solo lo visible. No se muestran precios ni etiq
 Cuatro pasos: conversar, diseñar, fabricar e instalar. La cotización debe detallar el alcance,
 los materiales y las condiciones del trabajo.
 
-### Portafolio
-Ocho fotos ampliables: `foto-a`, `galeria-cocina`, `galeria-sala`, `galeria-mesita`,
-`galeria-comedor`, `galeria-escaleras`, `galeria-meson` y `galeria-estanteria`. Cada botón
-abre la galería y usa `data-caption` para el texto de la foto ampliada. Las flechas del
-teclado cambian de imagen y `Esc` cierra.
-
 ### Nosotros
-Incluye la presentación del taller, la imagen `foto-g` (cocina con isla), los materiales y una
-nota para escribir sobre restauración o mantenimiento. El texto destaca la trayectoria desde
-1966 y la reputación por calidad, detalle y durabilidad (dato aportado por el negocio).
+Incluye la presentación del taller, la imagen `taller.jpg` (la máquina del taller), los
+materiales y una nota para escribir sobre restauración o mantenimiento. El texto destaca la
+trayectoria desde 1966 y la reputación por calidad, detalle y durabilidad (dato aportado por
+el negocio).
 
 Los materiales se agrupan en dos bloques:
 - **Maderas naturales**
@@ -236,47 +239,45 @@ Las fotos están en la carpeta `img/`.
 Cambia la ruta en `index.html`. Ejemplo:
 
 ```html
-<img src="img/foto-a.jpg" alt="Descripción de la foto" …>
+<img src="img/cocina-1.jpg" alt="Descripción de la foto" …>
 ```
 
 ### Inventario actual
 
-| Archivo | Contenido visible | Uso en el sitio |
+| Archivo | Contenido visible | Filtro |
 |---|---|---|
 | `hero-sala.jpg` | Mesa de centro y sillas clásicas rosa y blanco | Hero |
-| `cat-cocinas.jpg` | Cocina a medida | Categoría Cocinas |
-| `cat-vestidores.jpg` | Vestidor integral | Categoría Vestidores |
-| `cat-alcobas.jpg` | Alcoba | Categoría Alcobas |
-| `cat-salas.jpg` | Sala con mueble de TV | Categoría Salas y comedores |
-| `cat-escaleras.jpg` | Escaleras en madera | Categoría Escaleras |
-| `cat-puertas.jpg` | Portón en madera | Categoría Puertas y portones |
-| `proyecto-cocina-isla.jpg` | Cocina con isla | Proyecto Cocina |
-| `proyecto-vestidor.jpg` | Vestidor integral | Proyecto Vestidor |
-| `proyecto-alcoba.jpg` | Alcoba a medida | Proyecto Alcoba |
-| `proyecto-comedor.jpg` | Comedor a medida | Proyecto Comedor |
-| `proyecto-escaleras.jpg` | Escaleras en madera | Proyecto Escaleras |
-| `proyecto-porton.jpg` | Portón en madera | Proyecto Puertas y portones |
-| `galeria-cocina.jpg` | Cocina a medida | Galería |
-| `galeria-sala.jpg` | Sala clásica con mesa y sillas | Galería |
-| `galeria-mesita.jpg` | Mesita de centro | Galería |
-| `galeria-comedor.jpg` | Comedor a medida | Galería |
-| `galeria-escaleras.jpg` | Escaleras en madera | Galería |
-| `galeria-meson.jpg` | Mesón a medida | Galería |
-| `galeria-estanteria.jpg` | Estantería licorera | Galería |
-| `foto-a.jpg` | Aparador con talla, molduras y herrajes | Galería |
-| `foto-g.jpg` | Cocina con isla central | Nosotros |
+| `cocina-1.jpg` … `cocina-4.jpg` | Cocinas a medida | Cocinas |
+| `cocina-isla.jpg`, `cocina-isla-2.jpg` | Cocinas con isla | Cocinas |
+| `meson.jpg` | Mesón a medida | Cocinas |
+| `cocina-blanca.jpg` | Cocina de gabinetes blancos | Cocinas |
+| `cocina-oscura.jpg` | Cocina de gabinetes oscuros | Cocinas |
+| `sala-2.jpg` | Sala | Salas y comedores |
+| `sala-tv-1.jpg`, `sala-tv-2.jpg` | Salas con mueble de TV | Salas y comedores |
+| `mesa-de-centro.jpg` | Mesita de centro | Salas y comedores |
+| `comedor-1.jpg` … `comedor-3.jpg` | Comedores a medida | Salas y comedores |
+| `estanteria-licorera.jpg` | Estantería licorera | Salas y comedores |
+| `aparador-tallado.jpg` | Aparador con talla y herrajes | Salas y comedores |
+| `aparador-espejos.jpg` | Aparador con espejos | Salas y comedores |
+| `alcoba-1.jpg` | Alcoba a medida | Alcobas |
+| `alcoba-tocador.jpg` | Alcoba con tocador iluminado | Alcobas |
+| `vestidor-integral.jpg` | Vestidor integral | Vestidores |
+| `vestidor-abierto.jpg` | Vestidor abierto | Vestidores |
+| `escaleras-1.jpg` … `escaleras-3.jpg` | Escaleras en madera | Escaleras y puertas |
+| `porton.jpg` | Portón en madera | Escaleras y puertas |
+| `taller.jpg` | Máquina del taller | Nosotros |
 
-Las fotos antiguas `foto-b` a `foto-f` siguen en `img/` como respaldo, pero ya no se usan
-en la página.
+Todas las fotos de `img/` están en uso. Las originales siguen en la carpeta
+`fotosebanisteria` como respaldo.
 
 No atribuyas una especie de madera a una foto si no está confirmada. Tampoco presentes dos
 imágenes como un antes y un después sin evidencia.
 
 ### Tamaños recomendados
 - **Hero:** 1920 × 1440 px o similar (horizontal).
-- **Categorías y proyectos:** 1200 px de ancho como mínimo (vertical cuando sea posible).
-- **Nosotros:** 1200 × 1600 px (vertical).
-- **Galería ampliada:** usa el mismo archivo o una versión de mayor resolución.
+- **Colecciones:** 1400 px de ancho máximo; vertical u horizontal.
+- **Nosotros:** 900 × 1600 px (vertical; en pantalla se recorta a 4:5).
+- **Ampliación:** se usa el mismo archivo, así que conviene que no baje de 900 px de ancho.
 
 Consejos:
 

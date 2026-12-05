@@ -130,6 +130,7 @@
   const closeBtn = $(".lightbox-close", lightbox || document);
   const prevBtn = $(".lightbox-prev", lightbox || document);
   const nextBtn = $(".lightbox-next", lightbox || document);
+  const lightboxQuote = $("#lightbox-quote");
   const galleryItems = $$("[data-lightbox]");
   let currentIndex = 0;
   let lastFocus = null;
@@ -145,6 +146,22 @@
       lightboxImg.alt = img.alt || caption;
     }
     if (lightboxCaption) lightboxCaption.textContent = caption;
+    if (lightboxQuote) {
+      lightboxQuote.dataset.quote = item.dataset.quote || "";
+      lightboxQuote.dataset.quoteNote = item.dataset.quoteNote || "";
+    }
+  };
+
+  const step = (direction) => {
+    if (!galleryItems.length) return;
+    let next = currentIndex;
+    for (let i = 0; i < galleryItems.length; i += 1) {
+      next = (next + direction + galleryItems.length) % galleryItems.length;
+      if (!galleryItems[next].hidden) {
+        showImage(next);
+        return;
+      }
+    }
   };
 
   const openLightbox = (index) => {
@@ -160,7 +177,9 @@
     if (!lightbox) return;
     lightbox.close();
     document.body.classList.remove("lightbox-open");
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus({ preventScroll: true });
+    }
   };
 
   if (lightbox && galleryItems.length) {
@@ -172,8 +191,8 @@
     });
 
     closeBtn?.addEventListener("click", closeLightbox);
-    prevBtn?.addEventListener("click", () => showImage(currentIndex - 1));
-    nextBtn?.addEventListener("click", () => showImage(currentIndex + 1));
+    prevBtn?.addEventListener("click", () => step(-1));
+    nextBtn?.addEventListener("click", () => step(1));
 
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
@@ -182,10 +201,10 @@
     lightbox.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") {
         e.preventDefault();
-        showImage(currentIndex - 1);
+        step(-1);
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        showImage(currentIndex + 1);
+        step(1);
       } else if (e.key === "Escape") {
         document.body.classList.remove("lightbox-open");
       }
@@ -193,8 +212,64 @@
 
     lightbox.addEventListener("close", () => {
       document.body.classList.remove("lightbox-open");
-      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      if (lastFocus && typeof lastFocus.focus === "function") {
+        lastFocus.focus({ preventScroll: true });
+      }
     });
+  }
+
+  /* ---------- Colección: filtros por tipo de espacio ---------- */
+  const filtersEl = $("#filters");
+  const filterStatus = $("#filter-status");
+  const collectionItems = $$("[data-lightbox][data-cat]");
+
+  if (filtersEl && collectionItems.length) {
+    const filterButtons = $$(".filter", filtersEl);
+
+    const setFilter = (category, updateUrl = true) => {
+      const exists =
+        category === "all" ||
+        collectionItems.some((item) => item.dataset.cat === category);
+      const target = exists ? category : "all";
+      let visible = 0;
+
+      collectionItems.forEach((item) => {
+        const show = target === "all" || item.dataset.cat === target;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      filterButtons.forEach((button) => {
+        const active = button.dataset.filter === target;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      if (filterStatus) {
+        filterStatus.textContent = `Mostrando ${visible} ${
+          visible === 1 ? "proyecto" : "proyectos"
+        }.`;
+      }
+
+      if (updateUrl) {
+        const hash = target === "all" ? "#colecciones" : `#colecciones/${target}`;
+        window.history.replaceState(null, "", hash);
+      }
+    };
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => setFilter(button.dataset.filter));
+    });
+
+    const hashMatch = window.location.hash.match(/^#colecciones(?:\/([a-z-]+))?$/);
+    if (hashMatch) {
+      setFilter(hashMatch[1] || "all", false);
+      if (hashMatch[1]) {
+        window.requestAnimationFrame(() => {
+          $("#colecciones")?.scrollIntoView();
+        });
+      }
+    }
   }
 
   /* ---------- Formulario de cotización por WhatsApp ---------- */
@@ -352,30 +427,46 @@
     });
   }
 
+  const applyQuote = (tipo, note) => {
+    const select = $("#tipo");
+    if (select && tipo) {
+      const option = Array.from(select.options).find(
+        (item) => item.value === tipo || item.textContent.trim() === tipo
+      );
+      if (option) select.value = option.value;
+    }
+
+    const message = $("#mensaje");
+    if (message && note) {
+      const isAutofill = message.dataset.autofill === "true";
+      if (!message.value.trim() || isAutofill) {
+        message.value = note;
+        message.dataset.autofill = "true";
+      }
+    }
+
+    setError("tipo", "");
+    if (statusEl) statusEl.textContent = "";
+  };
+
   $$("[data-quote]").forEach((link) => {
     link.addEventListener("click", () => {
-      const tipo = link.dataset.quote || "";
-      const note = link.dataset.quoteNote || "";
-      const select = $("#tipo");
-
-      if (select && tipo) {
-        const option = Array.from(select.options).find(
-          (item) => item.value === tipo || item.textContent.trim() === tipo
-        );
-        if (option) select.value = option.value;
-      }
-
-      const message = $("#mensaje");
-      if (message && note) {
-        const isAutofill = message.dataset.autofill === "true";
-        if (!message.value.trim() || isAutofill) {
-          message.value = note;
-          message.dataset.autofill = "true";
-        }
-      }
-
-      setError("tipo", "");
-      if (statusEl) statusEl.textContent = "";
+      applyQuote(link.dataset.quote || "", link.dataset.quoteNote || "");
     });
+  });
+
+  /* ---------- Cotizar desde la foto ampliada ---------- */
+  const lightboxQuoteLink = $("#lightbox-quote");
+  lightboxQuoteLink?.addEventListener("click", (event) => {
+    event.preventDefault();
+    applyQuote(
+      lightboxQuoteLink.dataset.quote || "",
+      lightboxQuoteLink.dataset.quoteNote || ""
+    );
+    closeLightbox();
+    window.setTimeout(() => {
+      $("#contacto")?.scrollIntoView();
+      $("#nombre")?.focus({ preventScroll: true });
+    }, 120);
   });
 })();
