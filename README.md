@@ -135,7 +135,7 @@ autorizadas, se pueden añadir como una sección nueva.
 | Escaleras y puertas | 4 | `escaleras-1`, `escaleras-2`, `escaleras-3`, `porton` |
 | **Total** | **26** | |
 
-Además: `hero-sala.jpg` (hero de inicio), `taller.jpg` (página nosotros) y
+Además: `hero-sala.jpg` (hero de inicio), `taller.jpg` (foto del taller conservada, sin uso actual) y
 `logo-mark.png` (símbolo del encabezado y el pie), `favicon.png` y `apple-touch-icon.png` (iconos del sitio).
 
 Todas las imágenes están optimizadas para web. Las fotos originales en alta resolución se
